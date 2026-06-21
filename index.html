@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InterSky Codex Live Dashboard</title>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.0/dist/index.global.js"
+    integrity="sha384-nWTzRTCY/9V4Bo352ehygr1c4cnst4XN6lMR3fipakEQrhVpc0hEM5Dii3Amz0sT"
+    crossorigin="anonymous"
+  ></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
+  <script>
+    document.documentElement.classList.toggle(
+      'dark',
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    );
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-dvh bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-sm antialiased transition-colors duration-200">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full"></div>
+
+  <!-- Dashboard Container -->
+  <div class="flex flex-col min-h-dvh">
+    
+    <!-- Header -->
+    <header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-40 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90 transition-colors duration-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Logo/Icon -->
+          <div class="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/20">
+            IS
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">InterSky Codex</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Live Workspace Hub</p>
+          </div>
+        </div>
+        
+        <!-- Live status -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Connected to Live Apps</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full flex flex-col md:flex-row gap-6">
+      
+      <!-- Left Column: Navigation / Tabs & Quick Forms -->
+      <aside class="w-full md:w-64 shrink-0 flex flex-col gap-4">
+        
+        <!-- Tabs List -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2 shadow-sm flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-visible transition-colors duration-200">
+          <button id="tab-gmail" class="flex-1 md:flex-initial flex items-center gap-3 px-4 py-3 rounded-lg text-left font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 border border-blue-100/50 dark:border-blue-900/30 transition-all cursor-pointer">
+            <svg class="h-5 w-5 shrink-0 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <span class="text-sm">Gmail Inbox</span>
+          </button>
+          
+          <button id="tab-github" class="flex-1 md:flex-initial flex items-center gap-3 px-4 py-3 rounded-lg text-left font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all cursor-pointer">
+            <svg class="h-5 w-5 shrink-0 text-slate-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            <span class="text-sm">GitHub Issues</span>
+          </button>
+        </div>
+
+        <!-- Quick Info Panel -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm hidden md:block transition-colors duration-200">
+          <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Connected Apps</h3>
+          <div class="flex flex-col gap-3 mt-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-emerald-500"></div>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Gmail</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-400">Active</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="h-2 w-2 rounded-full bg-emerald-500"></div>
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">GitHub</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-850 text-slate-700 dark:text-slate-300">Active</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Right Column: Content area -->
+      <main class="flex-1 min-w-0 flex flex-col gap-6">
+        
+        <!-- Gmail Tab Content -->
+        <section id="panel-gmail" class="flex flex-col gap-6">
+          
+          <!-- Search & Filter Area -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between transition-colors duration-200">
+            <form id="gmail-search-form" class="w-full flex gap-2">
+              <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 dark:text-slate-500">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+                <input id="gmail-search-input" type="text" placeholder="Search Gmail (e.g., is:unread, from:Slack, label:INBOX)" class="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm">
+              </div>
+              <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm shadow-blue-500/10 cursor-pointer transition-colors shrink-0">
+                Search
+              </button>
+            </form>
+            
+            <button id="btn-open-compose" class="w-full sm:w-auto px-4 py-2 border border-blue-200 dark:border-blue-900/50 text-blue-600 dark:text-blue-400 font-semibold rounded-lg bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-100/50 dark:hover:bg-blue-950/50 cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              Compose Mail
+            </button>
+          </div>
+
+          <!-- Email Compose Card (Initially hidden) -->
+          <div id="gmail-compose-card" class="bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-900/50 rounded-xl p-6 shadow-md shadow-blue-500/5 hidden transition-all duration-200">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="h-5 w-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                Send New Email
+              </h3>
+              <button id="btn-close-compose" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer transition-colors">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <form id="gmail-compose-form" class="flex flex-col gap-4">
+              <div>
+                <label for="gmail-to" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">To (Recipient Email)</label>
+                <input id="gmail-to" type="email" required placeholder="recipient@example.com" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
+              </div>
+              <div>
+                <label for="gmail-subject" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Subject</label>
+                <input id="gmail-subject" type="text" required placeholder="Enter email subject" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all">
+              </div>
+              <div>
+                <label for="gmail-body" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Email Body</label>
+                <textarea id="gmail-body" required rows="4" placeholder="Write your email content here..." class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"></textarea>
+              </div>
+              <div class="flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+                <button type="button" id="btn-cancel-compose" class="px-4 py-2 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold rounded-lg cursor-pointer transition-colors">
+                  Cancel
+                </button>
+                <button type="submit" id="btn-submit-compose" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-sm shadow-blue-500/10 cursor-pointer transition-colors flex items-center gap-2">
+                  <span>Send Email</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Emails List Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden transition-colors duration-200">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="h-5 w-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0a2 2 0 01-2 2H6a2 2 0 01-2-2m16 0V9a2 2 0 00-2-2H6a2 2 0 00-2 2v4a2 2 0 002 2h12a2 2 0 002-2z"></path></svg>
+                Recent Emails
+              </h3>
+              <button id="btn-refresh-gmail" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-pointer transition-colors" title="Refresh emails">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path></svg>
+              </button>
+            </div>
+            
+            <div id="gmail-loading" class="p-8 flex flex-col items-center justify-center gap-3">
+              <svg class="animate-spin h-8 w-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Fetching live emails from Google...</span>
+            </div>
+
+            <div id="gmail-error" class="p-6 text-center border-b border-slate-100 dark:border-slate-800 hidden">
+              <div class="max-w-md mx-auto text-red-500 flex flex-col items-center gap-2">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <p id="gmail-error-text" class="text-sm font-semibold"></p>
+                <button id="btn-retry-gmail" class="mt-2 px-3 py-1.5 border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100/50 cursor-pointer transition-all">Retry Fetch</button>
+              </div>
+            </div>
+
+            <div id="gmail-empty" class="p-8 text-center hidden text-slate-500 dark:text-slate-400">
+              No matching emails found.
+            </div>
+
+            <div id="gmail-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 hidden">
+              <!-- Emails injected here -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- GitHub Tab Content (Initially hidden) -->
+        <section id="panel-github" class="flex flex-col gap-6 hidden">
+          
+          <!-- Search & Filter Area -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between transition-colors duration-200">
+            <form id="github-search-form" class="w-full flex gap-2">
+              <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400 dark:text-slate-500">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+                <input id="github-search-input" type="text" placeholder="Search issues (e.g., is:open bug, label:bug, author:hsb4225)" class="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all text-sm">
+              </div>
+              <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-black dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold rounded-lg shadow-sm cursor-pointer transition-colors shrink-0">
+                Search
+              </button>
+            </form>
+            
+            <button id="btn-open-create-issue" class="w-full sm:w-auto px-4 py-2 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold rounded-lg bg-slate-50/50 dark:bg-slate-950/20 hover:bg-slate-100/50 dark:hover:bg-slate-950/50 cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              Create Issue
+            </button>
+          </div>
+
+          <!-- Create Issue Form (Initially hidden) -->
+          <div id="github-create-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-md hidden transition-all duration-200">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="h-5 w-5 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Create New GitHub Issue
+              </h3>
+              <button id="btn-close-create-issue" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer transition-colors">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+            <form id="github-create-form" class="flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="github-owner" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Owner (Username or Org)</label>
+                  <input id="github-owner" type="text" required placeholder="e.g., prgrms-aibe-devcourse" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all">
+                </div>
+                <div>
+                  <label for="github-repo" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Repository Name</label>
+                  <input id="github-repo" type="text" required placeholder="e.g., AIBE5_FinalProject_Team6_BE" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all">
+                </div>
+              </div>
+              <div>
+                <label for="github-title" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Issue Title</label>
+                <input id="github-title" type="text" required placeholder="Summarize the issue" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all">
+              </div>
+              <div>
+                <label for="github-body" class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Issue Description</label>
+                <textarea id="github-body" required rows="4" placeholder="Detail the bug or feature request..." class="w-full px-3 py-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-650 focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all"></textarea>
+              </div>
+              <div class="flex justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
+                <button type="button" id="btn-cancel-create-issue" class="px-4 py-2 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold rounded-lg cursor-pointer transition-colors">
+                  Cancel
+                </button>
+                <button type="submit" id="btn-submit-create-issue" class="px-4 py-2 bg-slate-900 hover:bg-black dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold rounded-lg shadow-sm cursor-pointer transition-colors">
+                  Create Issue
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Issues List Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden transition-colors duration-200">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <svg class="h-5 w-5 text-slate-650 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                GitHub Issues
+              </h3>
+              <button id="btn-refresh-github" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-pointer transition-colors" title="Refresh issues">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5"></path></svg>
+              </button>
+            </div>
+            
+            <div id="github-loading" class="p-8 flex flex-col items-center justify-center gap-3">
+              <svg class="animate-spin h-8 w-8 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Fetching live issues from GitHub...</span>
+            </div>
+
+            <div id="github-error" class="p-6 text-center border-b border-slate-100 dark:border-slate-800 hidden">
+              <div class="max-w-md mx-auto text-red-500 flex flex-col items-center gap-2">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <p id="github-error-text" class="text-sm font-semibold"></p>
+                <button id="btn-retry-github" class="mt-2 px-3 py-1.5 border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100/50 cursor-pointer transition-all">Retry Fetch</button>
+              </div>
+            </div>
+
+            <div id="github-empty" class="p-8 text-center hidden text-slate-500 dark:text-slate-400">
+              No open issues found.
+            </div>
+
+            <div id="github-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 hidden">
+              <!-- Issues injected here -->
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center mt-auto transition-colors duration-200">
+      <div class="max-w-7xl mx-auto px-4 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>InterSky Codex Workspace &copy; 2026. Built with Gumloop platform integrations.</p>
+        <div class="flex gap-4">
+          <span class="hover:text-blue-500 cursor-pointer">Documentation</span>
+          <span>&middot;</span>
+          <span class="hover:text-blue-500 cursor-pointer">Workspace Support</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
